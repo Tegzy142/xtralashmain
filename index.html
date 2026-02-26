@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xtralash Beauty Salon — Premium Lash, Brow & Beauty Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f4;
+    --ivory: #f3ede6;
+    --blush: #e8c4b0;
+    --rose: #c97d60;
+    --deep: #3a2a22;
+    --mocha: #7a5c4a;
+    --gold: #c9a96e;
+    --white: #ffffff;
+    --text: #3a2a22;
+    --muted: #8a7168;
+    --nav-h: 72px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; cursor: none; }
+  h1,h2,h3,h4,h5 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; }
+
+  /* CURSOR */
+  .cur-dot { width:8px;height:8px;background:var(--rose);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s; }
+  .cur-ring { width:36px;height:36px;border:1.5px solid var(--rose);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.55;transition:width .3s,height .3s,opacity .3s,border-color .3s; }
+  .cur-ring.hov { width:60px;height:60px;opacity:.25;border-color:var(--deep); }
+  .cur-dot.hov { width:12px;height:12px;background:var(--deep); }
+
+  /* PETAL CANVAS */
+  #petals { position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4; }
+
+  /* FLOAT CTA */
+  .float-cta {
+    position:fixed;bottom:26px;right:22px;z-index:998;
+    background:var(--rose);color:#fff;padding:14px 26px;border-radius:50px;
+    font-size:.82rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+    box-shadow:0 8px 30px rgba(201,125,96,.5);
+    display:flex;align-items:center;gap:8px;
+    animation:floatBob 4s ease-in-out infinite;
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  }
+  .float-cta::before { content:'';width:8px;height:8px;background:#fff;border-radius:50%;animation:blink 1.6s ease-in-out infinite; }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  @keyframes floatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .float-cta:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 16px 40px rgba(201,125,96,.62);}
+
+  /* MARQUEE */
+  .marquee-strip{background:var(--deep);color:var(--blush);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;padding:10px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:5;}
+  .marquee-inner{display:inline-flex;gap:60px;animation:marquee 22s linear infinite;}
+  .msep{color:var(--gold);}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:900;background:rgba(250,247,244,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(232,196,176,.25);display:flex;align-items:center;justify-content:space-between;padding:0 5%;transition:box-shadow .4s,background .4s;}
+  nav.scrolled{box-shadow:0 4px 30px rgba(58,42,34,.1);background:rgba(250,247,244,.97);}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;letter-spacing:.02em;color:var(--deep);text-decoration:none;display:flex;flex-direction:column;line-height:1;position:relative;}
+  .nav-logo::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--rose);transition:width .4s;}
+  .nav-logo:hover::after{width:100%;}
+  .nav-logo span{font-size:.63rem;font-family:'DM Sans',sans-serif;font-weight:300;letter-spacing:.2em;color:var(--mocha);text-transform:uppercase;margin-top:3px;}
+  .nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+  .nav-links a{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha);text-decoration:none;transition:color .25s;position:relative;}
+  .nav-links a:not(.btn-nav)::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--rose);transition:width .3s;}
+  .nav-links a:not(.btn-nav):hover::after{width:100%;}
+  .nav-links a:hover{color:var(--rose);}
+  .btn-nav{background:var(--deep)!important;color:#fff!important;padding:11px 24px!important;border-radius:30px;transition:background .3s,transform .2s!important;}
+  .btn-nav:hover{background:var(--rose)!important;transform:translateY(-2px)!important;}
+  .btn-nav::after{display:none!important;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px;}
+  .hamburger span{width:24px;height:2px;background:var(--deep);display:block;transition:.3s;border-radius:2px;}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .mob-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(250,247,244,.98);backdrop-filter:blur(16px);padding:30px 5% 40px;z-index:899;border-bottom:1px solid var(--blush);transform:translateY(-20px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none;}
+  .mob-menu.open{display:block;transform:translateY(0);opacity:1;pointer-events:all;}
+  .mob-menu a{display:block;padding:15px 0;border-bottom:1px solid rgba(232,196,176,.4);color:var(--deep);text-decoration:none;font-size:1.15rem;font-family:'Cormorant Garamond',serif;letter-spacing:.05em;transition:color .2s,padding-left .3s;}
+  .mob-menu a:hover{color:var(--rose);padding-left:10px;}
+  .mob-book{margin-top:22px!important;background:var(--rose);color:#fff!important;text-align:center;padding:17px!important;border-radius:8px;font-family:'DM Sans',sans-serif!important;font-size:.85rem!important;letter-spacing:.1em!important;text-transform:uppercase;border-bottom:none!important;}
+
+  /* HERO */
+  .hero{min-height:100vh;padding-top:var(--nav-h);position:relative;display:flex;align-items:center;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(250,247,244,.97) 40%,rgba(232,196,176,.45) 100%);z-index:1;}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;}
+  .blob1{width:500px;height:500px;background:radial-gradient(circle,rgba(201,125,96,.18),transparent 70%);right:-80px;top:30%;animation:blobDrift 12s ease-in-out infinite alternate;}
+  .blob2{width:350px;height:350px;background:radial-gradient(circle,rgba(201,169,110,.14),transparent 70%);right:32%;top:10%;animation:blobDrift 9s ease-in-out infinite alternate-reverse;}
+  .blob3{width:250px;height:250px;background:radial-gradient(circle,rgba(232,196,176,.22),transparent 70%);left:10%;bottom:15%;animation:blobDrift 14s ease-in-out infinite alternate;}
+  @keyframes blobDrift{from{transform:translateY(0) scale(1)}to{transform:translateY(-40px) scale(1.08)}}
+  .hero-visual{position:absolute;right:0;top:0;bottom:0;width:50%;overflow:hidden;z-index:0;}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.72;animation:heroImgIn 1.6s cubic-bezier(.25,.46,.45,.94) forwards;transform:scale(1.08);}
+  @keyframes heroImgIn{to{transform:scale(1)}}
+  .hero-visual::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--cream) 0%,rgba(250,247,244,.4) 45%,transparent 100%);z-index:1;}
+  .hero-content{position:relative;z-index:2;padding:0 5%;max-width:680px;}
+  .hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:22px;opacity:0;animation:fadeUp .8s .2s ease forwards;}
+  .hero-tag::before{content:'';width:32px;height:1px;background:var(--rose);}
+  .hero h1{font-size:clamp(2.8rem,6vw,5rem);font-weight:300;color:var(--deep);margin-bottom:12px;line-height:1.07;opacity:0;animation:fadeUp .9s .4s ease forwards;}
+  .hero h1 em{font-style:italic;color:var(--rose);}
+  .hero-sub{font-size:1.05rem;color:var(--mocha);font-weight:300;margin-bottom:42px;line-height:1.75;max-width:460px;opacity:0;animation:fadeUp .9s .6s ease forwards;}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .8s ease forwards;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .scroll-hint{position:absolute;bottom:36px;left:5%;z-index:2;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp .9s 1.2s ease forwards;}
+  .scroll-line{width:1px;height:0;background:linear-gradient(to bottom,var(--rose),transparent);animation:scrollLine 2s ease-in-out infinite;}
+  @keyframes scrollLine{0%{height:0;opacity:1}100%{height:50px;opacity:0}}
+  .scroll-hint span{font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;}
+  .hero-stats{display:flex;gap:40px;margin-top:60px;padding-top:40px;border-top:1px solid rgba(232,196,176,.5);flex-wrap:wrap;opacity:0;animation:fadeUp .9s 1s ease forwards;}
+  .stat h3{font-size:2.4rem;font-weight:600;color:var(--rose);line-height:1;}
+  .stat p{font-size:.76rem;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin-top:4px;}
+
+  /* BUTTONS */
+  .btn-primary{background:var(--rose);color:#fff;padding:17px 36px;border-radius:50px;text-decoration:none;font-size:.84rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:all .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 6px 24px rgba(201,125,96,.35);position:relative;overflow:hidden;display:inline-block;}
+  .btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-100%);transition:transform .5s;}
+  .btn-primary:hover::before{transform:translateX(100%);}
+  .btn-primary:hover{background:var(--deep);box-shadow:0 10px 32px rgba(58,42,34,.28);transform:translateY(-3px) scale(1.02);}
+  .btn-outline{border:1.5px solid var(--deep);color:var(--deep);padding:16px 36px;border-radius:50px;text-decoration:none;font-size:.84rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:all .3s cubic-bezier(.34,1.56,.64,1);display:inline-block;position:relative;overflow:hidden;}
+  .btn-outline::before{content:'';position:absolute;inset:0;background:var(--deep);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;z-index:-1;}
+  .btn-outline:hover::before{transform:scaleX(1);}
+  .btn-outline:hover{color:#fff;transform:translateY(-3px);}
+
+  /* SECTIONS */
+  section{padding:100px 5%;}
+  .section-label{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .section-label::after{content:'';flex:0 0 30px;height:1px;background:var(--rose);}
+  .section-title{font-size:clamp(2rem,4vw,3.2rem);font-weight:300;color:var(--deep);margin-bottom:18px;}
+  .section-title em{font-style:italic;color:var(--rose);}
+  .section-desc{font-size:1rem;color:var(--mocha);line-height:1.8;max-width:560px;font-weight:300;}
+
+  /* SHIMMER TEXT */
+  @keyframes shimmerText{0%,100%{background-position:-200% center}50%{background-position:200% center}}
+  .shimmer-text{background:linear-gradient(120deg,var(--rose) 20%,var(--gold) 40%,var(--rose) 60%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmerText 4s linear infinite;}
+
+  /* ABOUT */
+  .about{background:var(--white);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px;}
+  .about-img-wrap{position:relative;}
+  .about-img-wrap::before{content:'';position:absolute;top:-16px;left:-16px;right:16px;bottom:16px;border:1.5px solid var(--gold);border-radius:4px;opacity:.4;transition:opacity .4s;pointer-events:none;}
+  .about-img-wrap:hover::before{opacity:.85;}
+  .img-main{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;transition:transform .6s cubic-bezier(.25,.46,.45,.94);display:block;}
+  .about-img-wrap:hover .img-main{transform:scale(1.02);}
+  .about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--rose);color:#fff;width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(201,125,96,.45);animation:badgeSpin 18s linear infinite;}
+  .about-badge-inner{display:flex;flex-direction:column;align-items:center;text-align:center;animation:badgeSpin 18s linear infinite reverse;font-family:'Cormorant Garamond',serif;}
+  @keyframes badgeSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .about-badge strong{font-size:1.8rem;font-weight:600;line-height:1;}
+  .about-badge span{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;font-family:'DM Sans',sans-serif;line-height:1.3;}
+  .values-list{list-style:none;margin:30px 0;}
+  .values-list li{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(232,196,176,.4);font-size:.93rem;color:var(--mocha);line-height:1.65;transition:padding-left .3s,color .3s;cursor:default;}
+  .values-list li:hover{padding-left:6px;color:var(--deep);}
+  .values-list li::before{content:'✦';color:var(--gold);font-size:.68rem;margin-top:5px;flex-shrink:0;transition:transform .3s;}
+  .values-list li:hover::before{transform:rotate(90deg);}
+  .staff-section{margin-top:80px;}
+  .staff-title{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:30px;}
+  .staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .staff-card{text-align:center;}
+  .staff-photo-wrap{position:relative;width:100%;aspect-ratio:1/1;margin-bottom:16px;}
+  .staff-photo{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--blush);transition:border-color .4s,transform .4s cubic-bezier(.34,1.56,.64,1);display:block;}
+  .staff-card:hover .staff-photo{border-color:var(--rose);transform:scale(1.05);}
+  .staff-photo-wrap::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed var(--rose);opacity:0;transition:opacity .4s;animation:staffRing 8s linear infinite;}
+  @keyframes staffRing{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .staff-card:hover .staff-photo-wrap::after{opacity:.6;}
+  .staff-card h4{font-size:1.2rem;font-weight:400;margin-bottom:4px;}
+  .staff-card p{font-size:.76rem;color:var(--rose);letter-spacing:.08em;text-transform:uppercase;}
+
+  /* SERVICES */
+  .services{background:var(--cream);}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:60px;}
+  .svc-card{background:var(--white);border-radius:6px;overflow:hidden;transition:transform .4s cubic-bezier(.34,1.2,.64,1),box-shadow .4s;position:relative;}
+  .svc-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:3px;background:linear-gradient(to right,var(--rose),var(--gold));transition:width .4s ease;}
+  .svc-card:hover::after{width:100%;}
+  .svc-card:hover{box-shadow:0 24px 60px rgba(58,42,34,.12);}
+  .svc-img-wrap{overflow:hidden;position:relative;}
+  .svc-img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94);}
+  .svc-card:hover .svc-img{transform:scale(1.06);}
+  .svc-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.15) 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s;}
+  .svc-card:hover .svc-img-wrap::after{transform:translateX(100%);}
+  .svc-body{padding:28px 24px;}
+  .svc-icon{font-size:1.7rem;margin-bottom:12px;display:block;}
+  .svc-body h3{font-size:1.4rem;font-weight:400;margin-bottom:8px;}
+  .svc-body p{font-size:.87rem;color:var(--mocha);line-height:1.68;margin-bottom:16px;}
+  .svc-footer{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid rgba(232,196,176,.4);}
+  .svc-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--rose);font-weight:600;}
+  .svc-book{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--deep);text-decoration:none;font-weight:500;position:relative;padding-bottom:2px;}
+  .svc-book::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:1px;background:var(--deep);transform-origin:right;transition:transform .3s ease,background .3s;}
+  .svc-book:hover::after{transform:scaleX(0);transform-origin:left;background:var(--rose);}
+  .svc-book:hover{color:var(--rose);}
+
+  /* CTA BAND */
+  .cta-band{background:var(--deep);padding:80px 5%;text-align:center;position:relative;overflow:hidden;}
+  .cta-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(201,125,96,.18) 0%,transparent 60%),radial-gradient(ellipse at 80% 50%,rgba(201,169,110,.12) 0%,transparent 60%);animation:meshDrift 8s ease-in-out infinite alternate;}
+  @keyframes meshDrift{from{opacity:.7}to{opacity:1.2}}
+  .cta-band::after{content:'✦';position:absolute;font-size:20rem;color:rgba(255,255,255,.015);right:-40px;top:50%;transform:translateY(-50%);font-family:'Cormorant Garamond',serif;pointer-events:none;}
+  .cta-band h2{font-size:clamp(2rem,4vw,3.2rem);color:var(--cream);font-weight:300;margin-bottom:14px;position:relative;}
+  .cta-band h2 em{font-style:italic;color:var(--blush);}
+  .cta-band p{color:rgba(250,247,244,.6);margin-bottom:38px;font-size:1rem;position:relative;}
+  .btn-light{background:var(--cream);color:var(--deep);padding:18px 44px;border-radius:50px;text-decoration:none;font-size:.84rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;display:inline-block;transition:all .3s cubic-bezier(.34,1.4,.64,1);position:relative;overflow:hidden;}
+  .btn-light::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(201,125,96,.2) 50%,transparent 70%);transform:translateX(-100%);transition:transform .5s;}
+  .btn-light:hover::before{transform:translateX(100%);}
+  .btn-light:hover{background:var(--rose);color:#fff;transform:translateY(-3px) scale(1.03);box-shadow:0 10px 36px rgba(201,125,96,.45);}
+
+  /* GALLERY */
+  .gallery{background:var(--ivory);overflow:hidden;}
+  .gallery-scroll{display:flex;gap:16px;overflow-x:auto;margin-top:50px;padding-bottom:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;}
+  .gallery-scroll::-webkit-scrollbar{display:none;}
+  .gallery-item{flex:0 0 300px;scroll-snap-align:start;border-radius:6px;overflow:hidden;position:relative;cursor:none;}
+  .gallery-item img{width:100%;height:380px;object-fit:cover;transition:transform .6s cubic-bezier(.25,.46,.45,.94);display:block;}
+  .gallery-item:hover img{transform:scale(1.08);}
+  .gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(58,42,34,.82) 0%,transparent 55%);display:flex;align-items:flex-end;padding:22px;opacity:0;transition:opacity .4s;}
+  .gallery-item:hover .gallery-overlay{opacity:1;}
+  .gallery-overlay span{color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;transform:translateY(8px);transition:transform .4s;}
+  .gallery-item:hover .gallery-overlay span{transform:translateY(0);}
+  .gallery-nav{display:flex;gap:12px;margin-top:30px;}
+  .gal-btn{width:50px;height:50px;border:1.5px solid var(--blush);background:none;border-radius:50%;cursor:none;font-size:1.1rem;color:var(--mocha);transition:all .3s cubic-bezier(.34,1.5,.64,1);display:flex;align-items:center;justify-content:center;}
+  .gal-btn:hover{background:var(--rose);color:#fff;border-color:var(--rose);transform:scale(1.12);}
+
+  /* LIGHTBOX */
+  .lightbox{position:fixed;inset:0;background:rgba(20,12,8,.95);z-index:9000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;}
+  .lightbox.active{opacity:1;pointer-events:all;}
+  .lightbox img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:4px;transition:transform .4s;transform:scale(.94);}
+  .lightbox.active img{transform:scale(1);}
+  .lb-close{position:absolute;top:24px;right:28px;color:rgba(250,247,244,.7);font-size:2rem;cursor:none;transition:color .2s,transform .3s;line-height:1;}
+  .lb-close:hover{color:#fff;transform:rotate(90deg);}
+  .lb-label{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:rgba(250,247,244,.5);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;}
+
+  /* TESTIMONIALS */
+  .testimonials{background:var(--white);}
+  .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:60px;}
+  .testi-card{background:var(--cream);border-radius:6px;padding:34px 28px;position:relative;transition:transform .4s cubic-bezier(.34,1.2,.64,1),box-shadow .4s;overflow:hidden;}
+  .testi-card::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:6rem;color:var(--blush);line-height:1;position:absolute;top:8px;left:20px;opacity:.42;transition:opacity .4s,transform .4s;}
+  .testi-card:hover::before{opacity:.7;transform:scale(1.1);}
+  .testi-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--rose),var(--gold));transform:scaleY(0);transform-origin:top;transition:transform .4s ease;}
+  .testi-card:hover::after{transform:scaleY(1);}
+  .testi-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(58,42,34,.09);}
+  .stars{display:flex;gap:4px;margin-bottom:16px;}
+  .stars span{color:var(--gold);font-size:.9rem;animation:starPop .5s ease backwards;}
+  .stars span:nth-child(1){animation-delay:.0s}
+  .stars span:nth-child(2){animation-delay:.1s}
+  .stars span:nth-child(3){animation-delay:.2s}
+  .stars span:nth-child(4){animation-delay:.3s}
+  .stars span:nth-child(5){animation-delay:.4s}
+  @keyframes starPop{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  .testi-text{font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.08rem;color:var(--mocha);line-height:1.75;margin-bottom:26px;}
+  .testi-author{display:flex;align-items:center;gap:12px;}
+  .testi-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--blush),var(--rose));font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#fff;flex-shrink:0;box-shadow:0 4px 12px rgba(201,125,96,.3);}
+  .testi-name{font-weight:500;font-size:.9rem;}
+  .testi-handle{font-size:.76rem;color:var(--muted);margin-top:2px;}
+
+  /* BOOKING */
+  .booking{background:linear-gradient(135deg,#d4916d 0%,var(--rose) 40%,#b8694a 100%);padding:100px 5%;text-align:center;position:relative;overflow:hidden;}
+  .booking-rings{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+  .booking-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12);top:50%;left:50%;transform:translate(-50%,-50%) scale(0);animation:ringExp 6s ease-out infinite;}
+  .booking-ring:nth-child(1){width:300px;height:300px;animation-delay:0s}
+  .booking-ring:nth-child(2){width:500px;height:500px;animation-delay:2s}
+  .booking-ring:nth-child(3){width:700px;height:700px;animation-delay:4s}
+  @keyframes ringExp{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+  .booking>*{position:relative;z-index:1;}
+  .booking h2{font-size:clamp(2.2rem,5vw,4rem);color:#fff;font-weight:300;margin-bottom:14px;}
+  .booking h2 em{font-style:italic;}
+  .booking p{color:rgba(255,255,255,.82);font-size:1rem;margin-bottom:44px;}
+  .btn-book-big{background:#fff;color:var(--rose);padding:22px 56px;border-radius:50px;text-decoration:none;font-size:1rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;display:inline-block;transition:all .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 36px rgba(0,0,0,.2);position:relative;overflow:hidden;}
+  .btn-book-big::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s;}
+  .btn-book-big:hover::before{transform:translateX(100%);}
+  .btn-book-big:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 16px 50px rgba(0,0,0,.28);background:var(--deep);color:#fff;}
+  .or-divider{margin:32px auto;color:rgba(255,255,255,.45);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;}
+  .contact-quick{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .quick-btn{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);color:#fff;padding:13px 26px;border-radius:50px;text-decoration:none;font-size:.82rem;letter-spacing:.06em;transition:all .3s cubic-bezier(.34,1.4,.64,1);backdrop-filter:blur(4px);}
+  .quick-btn:hover{background:rgba(255,255,255,.28);transform:translateY(-3px) scale(1.04);}
+
+  /* CONTACT */
+  .contact{background:var(--cream);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px;}
+  .map-placeholder{height:300px;border-radius:6px;overflow:hidden;margin-bottom:24px;position:relative;}
+  .map-placeholder::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(232,196,176,.4);border-radius:6px;pointer-events:none;}
+  .map-placeholder iframe{width:100%;height:100%;border:0;filter:grayscale(25%) sepia(12%);}
+  .contact-info-item{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(232,196,176,.4);transition:padding-left .3s;}
+  .contact-info-item:hover{padding-left:4px;}
+  .ci-icon{width:40px;height:40px;background:var(--ivory);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;transition:background .3s,transform .3s;}
+  .contact-info-item:hover .ci-icon{background:var(--blush);transform:rotate(10deg) scale(1.1);}
+  .ci-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+  .ci-val{font-size:.93rem;color:var(--deep);}
+  .contact-form h3{font-size:1.9rem;font-weight:300;margin-bottom:26px;}
+  .form-group{margin-bottom:18px;}
+  .form-group label{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mocha);margin-bottom:7px;}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 16px;border:1.5px solid rgba(232,196,176,.6);background:var(--white);border-radius:4px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--deep);transition:border-color .3s,box-shadow .3s;outline:none;-webkit-appearance:none;}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(201,125,96,.12);}
+  .form-group textarea{height:112px;resize:vertical;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .btn-submit{width:100%;background:var(--deep);color:#fff;padding:17px;border:none;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:.84rem;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:background .3s;margin-top:8px;position:relative;overflow:hidden;}
+  .btn-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.15) 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s;}
+  .btn-submit:hover::before{transform:translateX(100%);}
+  .btn-submit:hover{background:var(--rose);}
+
+  /* FOOTER */
+  footer{background:var(--deep);padding:70px 5% 30px;color:rgba(250,247,244,.65);}
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:50px;margin-bottom:50px;}
+  .footer-brand h2{font-size:1.9rem;font-weight:300;color:var(--cream);margin-bottom:14px;}
+  .footer-brand p{font-size:.87rem;line-height:1.75;margin-bottom:26px;}
+  .social-links{display:flex;gap:12px;}
+  .social-link{width:42px;height:42px;border:1px solid rgba(250,247,244,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(250,247,244,.65);text-decoration:none;font-size:.9rem;transition:all .35s cubic-bezier(.34,1.5,.64,1);}
+  .social-link:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-4px) scale(1.15);}
+  .footer-col h4{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);margin-bottom:22px;font-family:'DM Sans',sans-serif;font-weight:500;}
+  .footer-col ul{list-style:none;}
+  .footer-col ul li{padding:7px 0;}
+  .footer-col ul li a{color:rgba(250,247,244,.55);text-decoration:none;font-size:.87rem;transition:color .2s,padding-left .3s;display:inline-block;}
+  .footer-col ul li a:hover{color:var(--blush);padding-left:6px;}
+  .footer-bottom{padding-top:26px;border-top:1px solid rgba(250,247,244,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.77rem;}
+  .footer-bottom a{color:rgba(250,247,244,.45);text-decoration:none;transition:color .2s;}
+  .footer-bottom a:hover{color:var(--blush);}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s cubic-bezier(.25,.46,.45,.94);}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .reveal-l{opacity:0;transform:translateX(-32px);transition:opacity .75s ease,transform .75s cubic-bezier(.25,.46,.45,.94);}
+  .reveal-l.visible{opacity:1;transform:translateX(0);}
+  .reveal-r{opacity:0;transform:translateX(32px);transition:opacity .75s ease,transform .75s cubic-bezier(.25,.46,.45,.94);}
+  .reveal-r.visible{opacity:1;transform:translateX(0);}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .nav-links{display:none;} .hamburger{display:flex;}
+    .hero-visual{width:45%;opacity:.35;}
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+    .about-img-wrap{display:none;}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    body{cursor:auto;} .cur-dot,.cur-ring{display:none;}
+  }
+  @media(max-width:600px){
+    section{padding:70px 5%;} .hero{min-height:90vh;}
+    .hero-visual{display:none;} .hero-btns{flex-direction:column;}
+    .hero-btns a{text-align:center;} .hero-stats{gap:24px;}
+    .staff-grid{grid-template-columns:repeat(3,1fr);gap:12px;}
+    .staff-card h4{font-size:.9rem;}
+    .testi-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:30px;}
+    .footer-bottom{flex-direction:column;text-align:center;}
+    .form-row{grid-template-columns:1fr;} .gallery-item{flex:0 0 240px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cur-dot" id="cDot"></div>
+<div class="cur-ring" id="cRing"></div>
+
+<!-- PETALS -->
+<canvas id="petals"></canvas>
+
+<!-- FLOAT CTA -->
+<a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="float-cta">Book Now</a>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLB(event)">
+  <div class="lb-close">✕</div>
+  <img src="" id="lbImg" alt="">
+  <div class="lb-label" id="lbLabel"></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Xtralash<span>Beauty Salon</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="btn-nav">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#gallery" onclick="closeMob()">Gallery</a>
+  <a href="#testimonials" onclick="closeMob()">Reviews</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="mob-book">✦ Book Appointment</a>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-strip" style="margin-top:var(--nav-h)">
+  <div class="marquee-inner">
+    <span>Premium Lash Extensions</span><span class="msep">✦</span>
+    <span>Henna Brow Artistry</span><span class="msep">✦</span>
+    <span>Luxury Facials</span><span class="msep">✦</span>
+    <span>Bridal Makeup</span><span class="msep">✦</span>
+    <span>Hair Styling</span><span class="msep">✦</span>
+    <span>Book Online Now</span><span class="msep">✦</span>
+    <span>Premium Lash Extensions</span><span class="msep">✦</span>
+    <span>Henna Brow Artistry</span><span class="msep">✦</span>
+    <span>Luxury Facials</span><span class="msep">✦</span>
+    <span>Bridal Makeup</span><span class="msep">✦</span>
+    <span>Hair Styling</span><span class="msep">✦</span>
+    <span>Book Online Now</span><span class="msep">✦</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div>
+  </div>
+  <div class="hero-visual"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=80" alt="Salon"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Premium Beauty Studio</div>
+    <h1>Xtralash<br><em>Beauty Salon</em></h1>
+    <p class="hero-sub">Premium Lash, Brow & Beauty Services — luxury beauty experiences tailored just for you, in the heart of Lagos.</p>
+    <div class="hero-btns">
+      <a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="btn-primary">Book Appointment</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><h3 class="counter" data-target="500" data-suffix="+">0</h3><p>Happy Clients</p></div>
+      <div class="stat"><h3>5 ★</h3><p>Average Rating</p></div>
+      <div class="stat"><h3 class="counter" data-target="5" data-suffix="+">0</h3><p>Years Expert</p></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label reveal">Our Story</div>
+  <h2 class="section-title reveal d1">Where <em>Beauty</em><br>Meets Expertise</h2>
+  <div class="about-grid">
+    <div class="about-img-wrap reveal-l">
+      <img class="img-main" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80" alt="Salon">
+      <div class="about-badge"><div class="about-badge-inner"><strong>5+</strong><span>Years of<br>Artistry</span></div></div>
+    </div>
+    <div>
+      <p class="section-desc reveal">At Xtralash Beauty Salon, we believe every client deserves a luxury experience that leaves them feeling confident, radiant, and truly themselves. Founded on a passion for precision and beauty, we've crafted a sanctuary where skilled artists transform your look and uplift your spirit.</p>
+      <p class="section-desc reveal d1" style="margin-top:16px">From meticulously crafted lash extensions to sculpted brows, glowing facials, and show-stopping makeup  every service is performed with exceptional care and the finest products.</p>
+      <ul class="values-list reveal d2">
+        <li>Precision & artistry in every treatment</li>
+        <li>Premium, skin-safe products only</li>
+        <li>Personalised consultations for every client</li>
+        <li>Hygienic, comfortable, luxurious environment</li>
+        <li>Your satisfaction is our highest priority</li>
+      </ul>
+      <a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="btn-primary reveal d3" style="display:inline-block">Reserve Your Spot</a>
+    </div>
+  </div>
+  <div class="staff-section">
+    <div class="staff-title reveal">Meet Our Artists</div>
+    <div class="staff-grid">
+      <div class="staff-card reveal d1">
+        <div class="staff-photo-wrap"><img class="staff-photo" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=200&h=200&fit=crop&q=80" alt="Amara"></div>
+        <h4>Dasola</h4><p>Lash tech</p>
+      </div>
+      <div class="staff-card reveal d2">
+        <div class="staff-photo-wrap"><img class="staff-photo" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&h=200&fit=crop&q=80" alt="Chisom"></div>
+        <h4>Amina</h4><p>Brow & Henna Artist</p>
+      </div>
+      <div class="staff-card reveal d3">
+        <div class="staff-photo-wrap"><img class="staff-photo" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&h=200&fit=crop&q=80" alt="Jade"></div>
+        <h4>Oyinda</h4><p>spa therapist 2</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label reveal">What We Offer</div>
+  <h2 class="section-title reveal d1">Our <em class="shimmer-text">Signature</em> Services</h2>
+  <p class="section-desc reveal d2">Expertly crafted treatments for every beauty need. Each service is tailored to highlight your unique features.</p>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-img-wrap"><img class="svc-img" src="images/French milky.jpg" alt="Lash"></div>
+      <div class="svc-body"><span class="svc-icon"></span><h3>Long French Tip</h3><p>Elongated French tips sculpted for a flawless, high-end finish. Timeless sophistication right at your fingertips.</p><div class="svc-footer"><span class="svc-price">from ₦19,500</span><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="svc-book">Book Now →</a></div></div>
+    </div>
+    <div class="svc-card reveal d1">
+      <div class="svc-img-wrap"><img class="svc-img" src="images/Basic Massages.jpg" alt="Massages"></div>
+      <div class="svc-body"><span class="svc-icon"></span><h3>Basic Massages</h3><p>Therapeutic full-body sessions designed to soothe sore muscles and calm the mind. Experience total tranquility in every touch.</p><div class="svc-footer"><span class="svc-price">from ₦25,000</span><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="svc-book">Book Now →</a></div></div>
+    </div>
+    <div class="svc-card reveal d2">
+      <div class="svc-img-wrap"><img class="svc-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&q=80" alt="Facial"></div>
+      <div class="svc-body"><span class="svc-icon"></span><h3>Facials</h3><p>Deeply cleansing, brightening and anti-ageing facials using premium products tailored to your skin type.</p><div class="svc-footer"><span class="svc-price">from ₦15,000</span><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="svc-book">Book Now →</a></div></div>
+    </div>
+    <div class="svc-card reveal d1">
+      <div class="svc-img-wrap"><img class="svc-img" src="images/Ombre brows.jpg" alt="Ombre brows"></div>
+      <div class="svc-body"><span class="svc-icon"></span><h3>Ombre brows</h3><p>A soft, gradient shading that mimics the look of perfectly powdered brows. Smudge-proof, waterproof, and effortlessly polished</p><div class="svc-footer"><span class="svc-price">from ₦70,000</span><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="svc-book">Book Now →</a></div></div>
+    </div>
+    <div class="svc-card reveal d2">
+      <div class="svc-img-wrap"><img class="svc-img" src="images/Acrylic.jpg" alt="Hair"></div>
+      <div class="svc-body"><span class="svc-icon"></span><h3>ACRYLIC WITH 3D DESIGN</h3><p>Precision-built acrylic sets enhanced with sophisticated 3D textures and charms. The perfect choice for the babe who wants luxury you can see and feel.</p><div class="svc-footer"><span class="svc-price">from ₦25,000</span><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="svc-book">Book Now →</a></div></div>
+    </div>
+    <div class="svc-card reveal d3">
+      <div class="svc-img-wrap"><img class="svc-img" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=500&q=80" alt="Waxing"></div>
+      <div class="svc-body"><span class="svc-icon"></span><h3>Fullbody Waxing</h3><p>Smooth, long-lasting waxing treatments for face and body using gentle, skin-friendly wax formulas.</p><div class="svc-footer"><span class="svc-price">from ₦65,000</span><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="svc-book">Book Now →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2 class="reveal">Ready to <em>Transform</em> Your Look?</h2>
+  <p class="reveal d1">Appointments available 7 days a week — book your spot online in seconds.</p>
+  <a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="btn-light reveal d2">Reserve Your Spot Now</a>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-label reveal">Our Work</div>
+  <h2 class="section-title reveal d1"><em>Transformations</em><br>That Speak for Themselves</h2>
+  <p class="section-desc reveal d2">Click any photo to enlarge. Swipe to explore our latest beauty work.</p>
+  <div class="gallery-scroll" id="galScroll">
+    <div class="gallery-item" onclick="openLB(this,'Volume Lashes')"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&q=80" alt="Lash"><div class="gallery-overlay"><span>Volume Lashes</span></div></div>
+    <div class="gallery-item" onclick="openLB(this,'Bridal Glam')"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400&q=80" alt="Glam"><div class="gallery-overlay"><span>Bridal Glam</span></div></div>
+    <div class="gallery-item" onclick="openLB(this,'Henna Brows')"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80" alt="Brows"><div class="gallery-overlay"><span>Henna Brows</span></div></div>
+    <div class="gallery-item" onclick="openLB(this,'Glow Facial')"><img src="https://images.unsplash.com/photo-1599733594230-6b823276abcc?w=400&q=80" alt="Facial"><div class="gallery-overlay"><span>Glow Facial</span></div></div>
+    <div class="gallery-item" onclick="openLB(this,'Hair Styling')"><img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=400&q=80" alt="Hair"><div class="gallery-overlay"><span>Hair Styling</span></div></div>
+    <div class="gallery-item" onclick="openLB(this,'Blowout & Shine')"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80" alt="Hair2"><div class="gallery-overlay"><span>Blowout & Shine</span></div></div>
+  </div>
+  <div class="gallery-nav">
+    <button class="gal-btn" onclick="scrollGal(-1)">←</button>
+    <button class="gal-btn" onclick="scrollGal(1)">→</button>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-label reveal">Client Love</div>
+  <h2 class="section-title reveal d1">What Our <em>Clients</em> Say</h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-text">My lashes have never looked this amazing! The technique is flawless and they lasted so long. I get compliments everywhere I go. Xtralash is my go-to forever!</p><div class="testi-author"><div class="testi-avatar">A</div><div><div class="testi-name">Adaeze K.</div><div class="testi-handle">@adaeze_glows • Instagram</div></div></div></div>
+    <div class="testi-card reveal d1"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-text">I came for brows and left feeling like a completely new woman. The henna technique was so precise. Truly worth every naira — professional service through and through.</p><div class="testi-author"><div class="testi-avatar">N</div><div><div class="testi-name">Ngozi P.</div><div class="testi-handle">@ngozi_beauty • Facebook</div></div></div></div>
+    <div class="testi-card reveal d2"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-text">The bridal makeup they did for my wedding was absolutely breathtaking. I cried happy tears when I saw myself. Everyone kept asking who did my face. 10/10 recommend!</p><div class="testi-author"><div class="testi-avatar">F</div><div><div class="testi-name">Fatima B.</div><div class="testi-handle">Verified Client • Google</div></div></div></div>
+    <div class="testi-card reveal"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-text">The facial I got here was incredible — my skin was literally glowing for weeks after. The team is so professional and the salon is spotlessly clean. Will be back monthly!</p><div class="testi-author"><div class="testi-avatar">T</div><div><div class="testi-name">Temi A.</div><div class="testi-handle">@skincarewith_temi • TikTok</div></div></div></div>
+    <div class="testi-card reveal d1"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-text">Booked online in 2 minutes and got the most stunning classic lash set. Very hygienic environment and the artist was so thorough. Highly highly recommend Xtralash!</p><div class="testi-author"><div class="testi-avatar">R</div><div><div class="testi-name">Ruth M.</div><div class="testi-handle">Verified Client • Booksy</div></div></div></div>
+    <div class="testi-card reveal d2"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-text">As someone who was nervous about lashes, they made me feel so comfortable and explained everything. The result was natural, beautiful, and perfect for my eye shape!</p><div class="testi-author"><div class="testi-avatar">C</div><div><div class="testi-name">Clara E.</div><div class="testi-handle">@beautybyclara • Instagram</div></div></div></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="booking-rings"><div class="booking-ring"></div><div class="booking-ring"></div><div class="booking-ring"></div></div>
+  <h2>Book Your <em>Dream</em> Appointment</h2>
+  <p>Reserve your spot in seconds. Our team can't wait to make you feel amazing.</p>
+  <a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank" class="btn-book-big">Book Your Appointment Now ✦</a>
+  <div class="or-divider">— or reach us directly —</div>
+  <div class="contact-quick">
+    <a href="tel:+2340000000000" class="quick-btn">📞 Call Us</a>
+    <a href="https://wa.me/2340000000000?text=Hi%20Xtralash!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" class="quick-btn">💬 WhatsApp</a>
+    <a href="#contact" class="quick-btn">✉ Send Message</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label reveal">Find Us</div>
+  <h2 class="section-title reveal d1">Visit Our <em>Studio</em></h2>
+  <div class="contact-grid">
+    <div class="reveal-l">
+      <div class="map-placeholder"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253682.62895597!2d3.1191485!3d6.5483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2ae68280c1%3A0xdc9e87a367c3d9cb!2sLagos!5e0!3m2!1sen!2sng!4v1650000000000!5m2!1sen!2sng" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="contact-info-item"><div class="ci-icon">📍</div><div><div class="ci-label">Address</div><div class="ci-val">Xtralash Beauty Salon, Lagos, Nigeria</div></div></div>
+      <div class="contact-info-item"><div class="ci-icon">📞</div><div><div class="ci-label">Phone</div><div class="ci-val"><a href="tel:+2340000000000" style="color:var(--deep);text-decoration:none">+234 0703 422 5790</a></div></div></div>
+      <div class="contact-info-item"><div class="ci-icon">💬</div><div><div class="ci-label">WhatsApp</div><div class="ci-val"><a href="https://wa.me/2340000000000" target="_blank" style="color:var(--rose);text-decoration:none">Chat with us on WhatsApp →</a></div></div></div>
+      <div class="contact-info-item"><div class="ci-icon">🕐</div><div><div class="ci-label">Hours</div><div class="ci-val">Mon–Sat: 9am – 7pm &nbsp;|&nbsp; Sun: 10am – 4pm</div></div></div>
+    </div>
+    <div class="contact-form reveal-r">
+      <h3>Send Us a <em>Message</em></h3>
+      <div class="form-row"><div class="form-group"><label>First Name</label><input type="text" placeholder="Adaeze"></div><div class="form-group"><label>Last Name</label><input type="text" placeholder="Okafor"></div></div>
+      <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+234 800 000 0000"></div>
+      <div class="form-group"><label>Service of Interest</label><select><option>Lash Extensions</option><option>Brow Styling & Henna</option><option>Facials & Skincare</option><option>Makeup & Glam</option><option>Hair Styling</option><option>Waxing & Body Care</option><option>Other</option></select></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell us what you're looking for or your preferred appointment time..."></textarea></div>
+      <button class="btn-submit" onclick="submitForm(event)">Send Message ✦</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h2>Xtralash<br><em style="font-style:italic;color:var(--blush)">Beauty Salon</em></h2>
+      <p>Premium lash, brow and beauty services in Lagos. We bring luxury, precision and artistry to every appointment.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" class="social-link" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" class="social-link" title="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.28 8.28 0 0 0 4.84 1.54V6.79a4.85 4.85 0 0 1-1.07-.1z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank">Book Now</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank">Lash Extensions</a></li><li><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank">Brow & Henna</a></li><li><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank">Facials & Skincare</a></li><li><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank">Makeup & Glam</a></li><li><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank">Hair Styling</a></li><li><a href="https://www.explorecitylife.com/reservations/xtralash_brows" target="_blank">Waxing</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Xtralash Beauty Salon. All rights reserved.</span>
+    <div style="display:flex;gap:20px"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+  </div>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const dot=document.getElementById('cDot'),ring=document.getElementById('cRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+(function animR(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animR);})();
+document.querySelectorAll('a,button,.svc-card,.testi-card,.gallery-item,.staff-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{dot.classList.add('hov');ring.classList.add('hov');});
+  el.addEventListener('mouseleave',()=>{dot.classList.remove('hov');ring.classList.remove('hov');});
+});
+
+/* ── PETALS ── */
+const cv=document.getElementById('petals'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();addEventListener('resize',rsz);
+const cols=['rgba(232,196,176,.8)','rgba(201,125,96,.55)','rgba(201,169,110,.55)','rgba(240,210,190,.7)'];
+const ptls=Array.from({length:24},()=>({
+  x:Math.random()*innerWidth,y:Math.random()*innerHeight*2-innerHeight,
+  w:5+Math.random()*9,h:3+Math.random()*5,
+  rot:Math.random()*Math.PI*2,rs:(Math.random()-.5)*.03,
+  sx:(Math.random()-.5)*.5,sy:.4+Math.random()*.7,
+  col:cols[Math.floor(Math.random()*cols.length)],
+  sw:Math.random()*Math.PI*2,ss:.01+Math.random()*.02
+}));
+(function animP(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  ptls.forEach(p=>{
+    p.sw+=p.ss;p.x+=p.sx+Math.sin(p.sw)*.5;p.y+=p.sy;p.rot+=p.rs;
+    if(p.y>cv.height+20){p.y=-20;p.x=Math.random()*cv.width;}
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
+    cx.beginPath();cx.ellipse(0,0,p.w,p.h,0,0,Math.PI*2);
+    cx.fillStyle=p.col;cx.fill();cx.restore();
+  });
+  requestAnimationFrame(animP);
+})();
+
+/* ── NAV ── */
+addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>40));
+
+/* ── MOBILE MENU ── */
+function toggleMenu(){document.getElementById('ham').classList.toggle('open');document.getElementById('mobMenu').classList.toggle('open');}
+function closeMob(){document.getElementById('ham').classList.remove('open');document.getElementById('mobMenu').classList.remove('open');}
+
+/* ── GALLERY ── */
+function scrollGal(d){document.getElementById('galScroll').scrollBy({left:d*320,behavior:'smooth'});}
+
+/* ── LIGHTBOX ── */
+function openLB(el,label){
+  document.getElementById('lbImg').src=el.querySelector('img').src.replace('w=400','w=900');
+  document.getElementById('lbLabel').textContent=label;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeLB(e){
+  if(e.target===document.getElementById('lightbox')||e.target.classList.contains('lb-close')){
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow='';
+  }
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('lightbox').classList.remove('active');document.body.style.overflow='';}});
+
+/* ── SCROLL REVEAL ── */
+const obs=new IntersectionObserver(ents=>{ents.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+
+/* ── COUNTERS ── */
+const cObs=new IntersectionObserver(ents=>{ents.forEach(e=>{if(e.isIntersecting){
+  const tgt=parseInt(e.target.dataset.target),sfx=e.target.dataset.suffix||'+';
+  let n=0;const step=Math.ceil(tgt/60);
+  const t=setInterval(()=>{n=Math.min(n+step,tgt);e.target.textContent=n+sfx;if(n>=tgt)clearInterval(t);},25);
+  cObs.unobserve(e.target);
+}});},{threshold:.5});
+document.querySelectorAll('.counter').forEach(el=>cObs.observe(el));
+
+/* ── PARALLAX ── */
+addEventListener('scroll',()=>{
+  const img=document.querySelector('.hero-visual img');
+  if(img)img.style.transform=`scale(1.06) translateY(${scrollY*.14}px)`;
+});
+
+/* ── TILT ── */
+document.querySelectorAll('.svc-card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-8px) rotateX(${-y*4}deg) rotateY(${x*4}deg)`;});
+  c.addEventListener('mouseleave',()=>{c.style.transform='';});
+});
+
+/* ── MAGNETIC BUTTONS ── */
+document.querySelectorAll('.btn-primary,.btn-book-big,.btn-light').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)*.25,y=(e.clientY-r.top-r.height/2)*.25;btn.style.transform=`translate(${x}px,${y}px) translateY(-3px) scale(1.02)`;});
+  btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+});
+
+/* ── FORM ── */
+function submitForm(e){
+  e.preventDefault();const btn=e.target;
+  btn.textContent='✓ Message Sent!';btn.style.background='var(--rose)';
+  setTimeout(()=>{btn.textContent='Send Message ✦';btn.style.background='';},3200);
+}
+</script>
+</body>
+</html>
